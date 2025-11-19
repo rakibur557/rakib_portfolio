@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Rakibur Rahman | Senior Software Engineer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Canvas fixed behind content */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(30, 30, 40, 0.7);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tech-pill {
+            transition: all 0.3s ease;
+        }
+
+        .tech-pill:hover {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Main Content -->
+    <main class="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 pb-10">
+
+        <!-- Navigation (Simple) -->
+        <nav class="fixed top-0 w-full z-50 p-4 glass-card border-b-0 rounded-none">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="text-xl font-bold tracking-wider text-blue-400">MRR<span class="text-white">.DEV</span>
+                </div>
+                <div class="flex gap-4 text-sm md:text-base">
+                    <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+                    <a href="#stack" class="hover:text-blue-400 transition-colors">Stack</a>
+                    <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="w-full max-w-4xl text-center mb-20 mt-10">
+            <div class="fade-in-up">
+                <div
+                    class="inline-block px-4 py-1 mb-4 border border-blue-500/30 rounded-full bg-blue-500/10 text-blue-300 text-sm font-semibold tracking-wide">
+                    OPEN TO OPPORTUNITIES
+                </div>
+                <h1
+                    class="text-5xl md:text-7xl font-bold mb-6 leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-100 to-gray-400">
+                    Md. Rakibur Rahman
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-blue-400 font-semibold mb-6">
+                    Senior Software Engineer
+                </h2>
+                <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Specializing in <span class="text-white font-bold">Flutter, Android, iOS</span>, and scalable
+                    Backends.
+                    <br>
+                    <span class="italic text-gray-400">"Obsessed - What’s next?"</span>
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#contact"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]">
+                        Let's Connect
+                    </a>
+                    <button onclick="copyToClipboard()"
+                        class="glass-card px-8 py-3 rounded-lg font-semibold hover:bg-white/10 flex items-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Copy Email
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats / Info Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl mb-20 fade-in-up delay-100">
+            <div class="glass-card p-6 rounded-xl text-center">
+                <div class="text-3xl text-blue-400 mb-2"><i class="fa-solid fa-map-pin"></i></div>
+                <h3 class="text-lg font-bold">Location</h3>
+                <p class="text-gray-400">Dhaka, Bangladesh</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-center">
+                <div class="text-3xl text-purple-400 mb-2"><i class="fa-solid fa-users"></i></div>
+                <h3 class="text-lg font-bold">Network</h3>
+                <p class="text-gray-400">1,000+ Followers</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-center">
+                <div class="text-3xl text-emerald-400 mb-2"><i class="fa-solid fa-code"></i></div>
+                <h3 class="text-lg font-bold">Focus</h3>
+                <p class="text-gray-400">Mobile & Web Arch.</p>
+            </div>
+        </div>
+
+        <!-- Tech Stack Section -->
+        <section id="stack" class="w-full max-w-5xl mb-20 fade-in-up delay-200">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-blue-500 pl-4">Technical Arsenal</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Mobile Stack -->
+                <div class="glass-card p-8 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-android text-green-400"></i> Mobile Development
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span
+                            class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Flutter</span>
+                        <span
+                            class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Dart</span>
+                        <span
+                            class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Android
+                            Native</span>
+                        <span
+                            class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">iOS</span>
+                    </div>
+                </div>
+
+                <!-- Backend/Web Stack -->
+                <div class="glass-card p-8 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-brands fa-node text-green-500"></i> Backend & Web
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Node
+                            JS</span>
+                        <span
+                            class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Express
+                            JS</span>
+                        <span class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">Next
+                            JS</span>
+                        <span class="tech-pill px-4 py-2 bg-gray-800 rounded-full border border-gray-700 text-sm">REST
+                            API</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section class="w-full max-w-5xl mb-20 fade-in-up delay-300">
+            <h2 class="text-3xl font-bold mb-8 border-l-4 border-purple-500 pl-4">Journey & Education</h2>
+
+            <div class="space-y-6">
+                <!-- Edu 1 -->
+                <div
+                    class="glass-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">ACS Future School</h3>
+                        <p class="text-gray-400">Education/Affiliation</p>
+                    </div>
+                    <div
+                        class="mt-2 md:mt-0 px-3 py-1 bg-blue-900/30 text-blue-300 text-xs rounded uppercase tracking-wider">
+                        Education</div>
+                </div>
+
+                <!-- Edu 2 -->
+                <div
+                    class="glass-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Dhaka International University</h3>
+                        <p class="text-gray-400">University Degree</p>
+                    </div>
+                    <div
+                        class="mt-2 md:mt-0 px-3 py-1 bg-blue-900/30 text-blue-300 text-xs rounded uppercase tracking-wider">
+                        Alumni</div>
+                </div>
+
+                <!-- Work -->
+                <div
+                    class="glass-card p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center border-l-4 border-blue-500">
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Edgefly Academy</h3>
+                        <p class="text-gray-400">Professional Experience</p>
+                    </div>
+                    <div
+                        class="mt-2 md:mt-0 px-3 py-1 bg-emerald-900/30 text-emerald-300 text-xs rounded uppercase tracking-wider">
+                        Experience</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <section id="contact" class="w-full max-w-3xl text-center py-10 glass-card rounded-2xl fade-in-up">
+            <h2 class="text-3xl font-bold mb-4">Ready to build the next big thing?</h2>
+            <p class="text-gray-400 mb-8">I'm currently open to discussing new projects and opportunities.</p>
+
+            <div class="flex justify-center gap-6 text-3xl">
+                <a href="#" class="hover:text-blue-500 transition-transform hover:scale-110"><i
+                        class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-gray-400 transition-transform hover:scale-110"><i
+                        class="fa-brands fa-github"></i></a>
+                <a href="mailto:hello@example.com" class="hover:text-red-500 transition-transform hover:scale-110"><i
+                        class="fa-solid fa-envelope"></i></a>
+            </div>
+
+            <footer class="mt-10 text-gray-500 text-sm">
+                &copy; 2024 Md. Rakibur Rahman. Crafted with Three.js & Tailwind.
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded-lg shadow-xl transform translate-y-20 transition-transform duration-300 z-50">
+        <i class="fa-solid fa-check mr-2"></i> Email copied to clipboard!
+    </div>
+
+    <script>
+        // --- Clipboard Logic ---
+        function copyToClipboard() {
+            // Mock email since not provided in prompt, using generic placeholder logic
+            const email = "contact@rakibur.dev";
+            const input = document.createElement('textarea');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+            }, 3000);
+        }
+
+        // --- Three.js 3D Background Logic ---
+        const initThreeJS = () => {
+            const container = document.getElementById('canvas-container');
+
+            // Scene setup
+            const scene = new THREE.Scene();
+            // Fog for depth
+            scene.fog = new THREE.FogExp2(0x050505, 0.02);
+
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0x404040, 2); // Soft white light
+            scene.add(ambientLight);
+
+            const pointLight1 = new THREE.PointLight(0x3b82f6, 2, 50); // Blue
+            pointLight1.position.set(10, 10, 10);
+            scene.add(pointLight1);
+
+            const pointLight2 = new THREE.PointLight(0xa855f7, 2, 50); // Purple
+            pointLight2.position.set(-10, -10, 10);
+            scene.add(pointLight2);
+
+            // Geometries Group
+            const group = new THREE.Group();
+            scene.add(group);
+
+            // Create diverse shapes
+            const geometryTypes = [
+                new THREE.IcosahedronGeometry(1, 0), // Geometric sphere-like
+                new THREE.OctahedronGeometry(1, 0),  // Diamond shape
+                new THREE.BoxGeometry(1, 1, 1),      // Cube
+                new THREE.TetrahedronGeometry(1, 0)  // Pyramid
+            ];
+
+            // Wireframe Material
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x88ccff,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.3,
+                roughness: 0.1,
+                metalness: 0.5
+            });
+
+            // Solid Material (Accent shapes)
+            const solidMaterial = new THREE.MeshStandardMaterial({
+                color: 0x3b82f6,
+                roughness: 0.4,
+                metalness: 0.8
+            });
+
+            // Generate particles/shapes
+            const particleCount = 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                // Pick random geometry
+                const geom = geometryTypes[Math.floor(Math.random() * geometryTypes.length)];
+
+                // 1 in 10 shapes is solid for variety
+                const isSolid = Math.random() > 0.9;
+                const mesh = new THREE.Mesh(geom, isSolid ? solidMaterial : material);
+
+                // Random Position spread
+                mesh.position.x = (Math.random() - 0.5) * 60;
+                mesh.position.y = (Math.random() - 0.5) * 60;
+                mesh.position.z = (Math.random() - 0.5) * 40;
+
+                // Random Rotation
+                mesh.rotation.x = Math.random() * Math.PI;
+                mesh.rotation.y = Math.random() * Math.PI;
+
+                // Random Scale
+                const scale = Math.random() * 1.5 + 0.5;
+                mesh.scale.set(scale, scale, scale);
+
+                // Store individual rotation speed
+                mesh.userData = {
+                    rotSpeedX: (Math.random() - 0.5) * 0.02,
+                    rotSpeedY: (Math.random() - 0.5) * 0.02
+                };
+
+                group.add(mesh);
+            }
+
+            // Mouse Interaction Variables
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            // Touch interaction for mobile
+            document.addEventListener('touchmove', (event) => {
+                if (event.touches.length > 0) {
+                    mouseX = (event.touches[0].clientX - windowHalfX);
+                    mouseY = (event.touches[0].clientY - windowHalfY);
+                }
+            });
+
+            // Animation Loop
+            const animate = () => {
+                requestAnimationFrame(animate);
+
+                targetX = mouseX * 0.001;
+                targetY = mouseY * 0.001;
+
+                // Rotate entire group based on mouse
+                group.rotation.y += 0.05 * (targetX - group.rotation.y);
+                group.rotation.x += 0.05 * (targetY - group.rotation.x);
+
+                // Rotate individual objects
+                group.children.forEach((child) => {
+                    child.rotation.x += child.userData.rotSpeedX;
+                    child.rotation.y += child.userData.rotSpeedY;
+                });
+
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // Handle Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        };
+
+        // Initialize on load
+        window.onload = initThreeJS;
+    </script>
+</body>
+
+</html>
